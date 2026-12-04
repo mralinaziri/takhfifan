@@ -1,0 +1,13 @@
+# Runtime
+PySide6-Essentials>=6.7
+PySide6-Addons>=6.7          # QtCharts (price-history graphs)
+curl_cffi>=0.7               # browser-like TLS for Digikala / Technolife
+beautifulsoup4>=4.12
+lxml>=5.0
+winotify>=1.1                # native Windows toast notifications
+playwright>=1.45             # Emalls renders its price list with JavaScript
+                             # (run: python -m playwright install chromium)
+
+# Development / packaging
+pytest>=8.0
+pyinstaller>=6.6

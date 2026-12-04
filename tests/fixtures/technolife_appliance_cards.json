@@ -1,0 +1,62 @@
+{
+  "_note": "Card field shape copied verbatim from a recorded live Technolife search_page_results reply; product values replaced with home-appliance items so the in-scope filter can be exercised.",
+  "data": {
+    "search_page_results": {
+      "results": [
+        {
+          "name": "یخچال و فریزر ساید بای ساید سامسونگ مدل RS62R5004M9 ظرفیت ۲۲ فوت",
+          "code": "TLP-100234",
+          "normal_price": 38500000,
+          "discount": 22,
+          "discounted_price": 30000000,
+          "deadline": "2026-12-01T10:46:23.329Z",
+          "score_count": 184,
+          "score_avg": 4.41,
+          "available": 3000,
+          "marketing_group": "تکنوآف",
+          "image": "/image/small_product-TLP-100234_0000.png"
+        },
+        {
+          "name": "ماشین لباسشویی بوش مدل WGA142XVGC ظرفیت ۸ کیلوگرم",
+          "code": "TLP-100235",
+          "normal_price": 27900000,
+          "discount": null,
+          "discounted_price": null,
+          "deadline": null,
+          "score_count": 96,
+          "score_avg": 4.25,
+          "available": 12,
+          "marketing_group": null,
+          "image": "/image/small_product-TLP-100235_0000.png"
+        },
+        {
+          "name": "تلویزیون ۵۵ اینچی ال جی مدل 55UR78003LK",
+          "code": "TLP-100236",
+          "normal_price": 29900000,
+          "discount": 28,
+          "discounted_price": 21500000,
+          "deadline": null,
+          "score_count": 240,
+          "score_avg": 4.5,
+          "available": 0,
+          "marketing_group": "تکنوآف",
+          "image": "/image/small_product-TLP-100236_0000.png"
+        },
+        {
+          "name": "گوشی موبایل اپل مدل iPhone 16 ظرفیت 128 گیگابایت",
+          "code": "TLP-100237",
+          "normal_price": 317000000,
+          "discount": null,
+          "discounted_price": 317000000,
+          "deadline": null,
+          "score_count": 663,
+          "score_avg": 4.38,
+          "available": 3000,
+          "marketing_group": null,
+          "image": "/image/small_product-TLP-100237_0000.png"
+        }
+      ],
+      "count": 4
+    }
+  }
+}

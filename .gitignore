@@ -1,0 +1,64 @@
+# ---- Python -------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---- Local databases (real data + WAL/SHM) -----------------------------
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# ---- Secrets and machine-local configuration ---------------------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+secrets/
+secret/
+config.json
+settings.json
+token.txt
+*.token
+secrets.bin
+
+# ---- Logs ---------------------------------------------------------------
+logs/
+*.log
+*.log.[0-9]*
+
+# ---- Build output, installers and packaged binaries --------------------
+dist/
+build/windows/
+build/work/
+*.exe
+*.msi
+*.spec.bak
+
+# ---- Vendored build tooling (re-downloadable) --------------------------
+tools/
+
+# ---- Test / tooling caches ---------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Backups ------------------------------------------------------------
+backups/
+*_backup*/
+backup*/
+
+# ---- OS noise -----------------------------------------------------------
+Thumbs.db
+Desktop.ini
+.DS_Store
