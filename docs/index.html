@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#070b16" />
+<title>تخفیفیان — ردیاب قیمت و تخفیف واقعی با هوش مصنوعی | علی نظیری</title>
+<meta name="description" content="تخفیفیان (Takhfifan): ردیاب قیمت متن‌باز دسکتاپ ویندوز — قیمت چند فروشگاه را دنبال می‌کند، تاریخچه می‌سازد و تخفیف واقعی را از تخفیف صوری جدا می‌کند. دستیار هوش مصنوعی درون‌برنامه با tool-calling، همه‌چیز محلی و امن. ساختهٔ علی نظیری." />
+<meta name="keywords" content="ردیاب قیمت, تخفیف واقعی, تخفیف صوری, مقایسه قیمت, تاریخچه قیمت, پایش قیمت, تخفیفیان, Takhfifan, هوش مصنوعی, دستیار هوشمند, AI agent, ایجنت فارسی, OpenAI, ChatGPT, LLM, رفع خطای خودکار, علی نظیری, Ali Naziri, price tracker, price comparison, real discount finder, deal finder, python, PySide6" />
+<meta name="author" content="Ali Naziri (علی نظیری)" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="googlebot" content="index, follow" />
+<link rel="canonical" href="https://alinaziri1381.github.io/takhfifan/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="تخفیفیان" />
+<meta property="og:title" content="تخفیفیان — ردیاب قیمت و تخفیف واقعی با هوش مصنوعی" />
+<meta property="og:description" content="ردیاب قیمت متن‌باز ویندوز با دستیار هوش مصنوعی درون‌برنامه؛ تخفیف واقعی را از تخفیف صوری جدا می‌کند." />
+<meta property="og:url" content="https://alinaziri1381.github.io/takhfifan/" />
+<meta property="og:image" content="https://alinaziri1381.github.io/takhfifan/screenshots/dashboard.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="تخفیفیان — ردیاب قیمت و تخفیف واقعی با هوش مصنوعی" />
+<meta name="twitter:description" content="ردیاب قیمت متن‌باز ویندوز با دستیار هوش مصنوعی درون‌برنامه." />
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Takhfifan",
+  "alternateName":["تخفیفیان","ردیاب قیمت تخفیفیان"],
+  "description":"ردیاب قیمت و مقایسهٔ فروشگاه‌های آنلاین با تاریخچهٔ محلی و تفکیک تخفیف واقعی از تخفیف صوری؛ دارای دستیار هوش مصنوعی درون‌برنامه.",
+  "applicationCategory":"ShoppingApplication",
+  "operatingSystem":"Windows 10, Windows 11",
+  "author":{"@type":"Person","name":"Ali Naziri","alternateName":"علی نظیری"},
+  "url":"https://alinaziri1381.github.io/takhfifan/",
+  "codeRepository":"https://github.com/alinaziri1381/takhfifan",
+  "license":"https://opensource.org/licenses/MIT",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"IRR"}
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 20h28l-9 12 9 12H18z' fill='none' stroke='%23070b16' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070b16; --bg2:#0b1220;
+    --fg:#e8eefc; --muted:#9aabc7; --dim:#6b7a99;
+    --accent:#2563eb; --accent2:#22d3ee; --accent3:#60a5fa;
+    --good:#10b981; --warn:#f59e0b; --bad:#f43f5e;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
+    --glass:rgba(17,25,45,.66); --glow:rgba(37,99,235,.38);
+    --r:20px; --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Vazirmatn',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--fg); line-height:1.85;
+    overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 82% -8%,rgba(37,99,235,.30),transparent 62%),
+      radial-gradient(760px 480px at 8% 4%,rgba(34,211,238,.16),transparent 60%),
+      radial-gradient(900px 640px at 50% 108%,rgba(96,165,250,.14),transparent 65%),
+      linear-gradient(180deg,var(--bg),var(--bg2) 52%,#060a14);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:46px 46px;
+    mask-image:radial-gradient(circle at 50% 0,black,transparent 72%);
+  }
+  a{color:inherit;text-decoration:none}
+  code{font-family:'Cascadia Code',ui-monospace,Consolas,monospace;font-size:.86em;
+    background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.2);
+    padding:1px 6px;border-radius:7px;color:#bcd4ff;direction:ltr;display:inline-block}
+  .container{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+  section{padding:74px 0;position:relative}
+  header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+    background:rgba(7,11,22,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;letter-spacing:-.2px}
+  .mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:900;color:#04101f;
+    background:linear-gradient(135deg,var(--accent3),var(--accent2));box-shadow:0 10px 26px -12px var(--glow)}
+  .links{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+  .links a{transition:color .2s}
+  .links a:hover{color:var(--fg)}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:14px;
+    font-weight:800;font-size:14.5px;border:1px solid var(--line2);transition:transform .18s,box-shadow .25s,background .25s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#3b82f6 55%,var(--accent2));color:#04101f;
+    border:none;box-shadow:0 18px 44px -20px var(--glow)}
+  .btn.ghost{background:rgba(255,255,255,.04);color:var(--fg)}
+  .hero{padding-top:62px;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:#bcd4ff;
+    background:rgba(37,99,235,.14);border:1px solid rgba(96,165,250,.28);padding:7px 15px;border-radius:999px}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}
+  h1{font-size:clamp(30px,5.4vw,58px);line-height:1.28;font-weight:900;letter-spacing:-1px;margin:22px 0 14px}
+  h1 .grad{background:linear-gradient(120deg,var(--accent3),var(--accent2) 55%,#a78bfa);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:var(--muted);font-size:clamp(15px,2vw,18px);max-width:760px;margin:0 auto 26px}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:38px}
+  .badges span{font-size:12px;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.03);
+    padding:5px 12px;border-radius:999px}
+  .shot{position:relative;border-radius:24px;border:1px solid var(--line2);overflow:hidden;
+    box-shadow:0 60px 140px -60px rgba(0,0,0,.95),0 0 0 1px rgba(96,165,250,.12) inset;background:#0a1020}
+  .shot img{display:block;width:100%;height:auto}
+  .shot::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,transparent 62%,rgba(7,11,22,.55))}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:34px}
+  .stat{padding:22px 16px;border-radius:18px;text-align:center;background:var(--glass);
+    border:1px solid var(--line);position:relative;overflow:hidden}
+  .stat::before{content:"";position:absolute;inset:0;background:radial-gradient(120px 60px at 50% 0,rgba(96,165,250,.25),transparent 70%)}
+  .stat b{display:block;font-size:clamp(22px,3.2vw,32px);font-weight:900;color:#dce8ff;line-height:1.3}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  .head{text-align:center;margin-bottom:42px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--accent3);
+    background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.22);padding:6px 14px;border-radius:999px}
+  .head h2{font-size:clamp(23px,3.6vw,38px);font-weight:900;margin:16px 0 10px;letter-spacing:-.5px}
+  .head p{color:var(--muted);max-width:700px;margin:0 auto;font-size:15.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px}
+  .card{position:relative;padding:24px;border-radius:18px;background:var(--glass);border:1px solid var(--line);
+    transition:transform .2s,border-color .2s,box-shadow .3s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(96,165,250,.4);
+    box-shadow:0 30px 70px -40px var(--glow)}
+  .card .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;
+    background:linear-gradient(135deg,rgba(37,99,235,.28),rgba(34,211,238,.16));
+    border:1px solid rgba(96,165,250,.25);margin-bottom:14px}
+  .card h3{margin:0 0 7px;font-size:16.5px;font-weight:800}
+  .card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.9}
+  /* --- AI block --- */
+  .ai-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  @media(max-width:900px){.ai-wrap{grid-template-columns:1fr}}
+  .chat{border-radius:22px;border:1px solid rgba(96,165,250,.28);background:linear-gradient(180deg,rgba(13,22,43,.95),rgba(9,15,30,.95));
+    box-shadow:0 40px 100px -50px var(--glow);overflow:hidden}
+  .chat-top{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);
+    font-size:13px;color:var(--muted);background:rgba(255,255,255,.02)}
+  .chat-top .live{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}
+  .chat-body{padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:92%;font-size:13.5px;line-height:1.9;padding:11px 14px;border-radius:16px}
+  .msg.user{align-self:flex-start;background:rgba(37,99,235,.22);border:1px solid rgba(96,165,250,.32);color:#dbe9ff}
+  .msg.bot{align-self:flex-end;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#cfdcf3}
+  .msg .tool{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;direction:ltr;
+    color:#7dd3fc;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.25);
+    padding:1px 7px;border-radius:6px;margin:2px 3px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .chips span{font-size:12.5px;color:#c6d7f5;background:rgba(255,255,255,.04);border:1px solid var(--line);
+    padding:7px 13px;border-radius:999px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .step{padding:22px;border-radius:18px;background:var(--glass);border:1px solid var(--line);position:relative}
+  .step b.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;margin-bottom:10px;
+    background:linear-gradient(135deg,var(--accent3),var(--accent2));color:#04101f;font-weight:900;font-size:14px}
+  .step h3{margin:0 0 6px;font-size:15.5px}
+  .step p{margin:0;color:var(--muted);font-size:13.5px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  @media(max-width:780px){.compare{grid-template-columns:1fr}}
+  .compare .box{padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--glass)}
+  .compare .box.bad{border-color:rgba(244,63,94,.28);background:rgba(244,63,94,.06)}
+  .compare .box.good{border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.06)}
+  .compare h3{margin:0 0 8px;font-size:15.5px}
+  .compare ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13.5px;line-height:2}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:880px){.shots{grid-template-columns:1fr}}
+  figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#0a1020}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:11px 15px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+  pre.code{direction:ltr;text-align:left;background:rgba(3,7,16,.85);border:1px solid var(--line2);
+    border-radius:16px;padding:20px 22px;overflow:auto;font-size:13px;line-height:1.95;color:#cfe0ff;
+    font-family:'Cascadia Code',ui-monospace,Consolas,monospace;margin:0}
+  pre.code .c{color:#6b7a99}
+  details{border:1px solid var(--line);border-radius:14px;background:var(--glass);padding:16px 18px;margin-bottom:12px}
+  details summary{cursor:pointer;font-weight:800;font-size:14.5px}
+  details p{color:var(--muted);font-size:13.5px;margin:10px 0 0}
+  footer{border-top:1px solid var(--line);padding:40px 0 54px;text-align:center;color:var(--muted);font-size:13.5px}
+  footer .flinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+  footer a:hover{color:var(--fg)}
+  .seo{margin-top:26px;font-size:12px;color:var(--dim);max-width:940px;margin-inline:auto;line-height:2}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="container nav">
+    <a class="brand" href="#top"><span class="mark">ت</span>تخفیفیان</a>
+    <nav class="links">
+      <a href="#ai">🤖 هوش مصنوعی</a>
+      <a href="#features">قابلیت‌ها</a>
+      <a href="#how">چطور کار می‌کند</a>
+      <a href="#shots">تصاویر</a>
+      <a href="#install">نصب</a>
+      <a href="#faq">پرسش‌ها</a>
+    </nav>
+    <a class="btn ghost" href="https://github.com/alinaziri1381/takhfifan" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="pill"><span class="dot"></span> متن‌باز · ویندوز ۱۰/۱۱ · مجوز MIT</span>
+    <h1>تخفیف <span class="grad">واقعی</span> را از تخفیف صوری جدا کن</h1>
+    <p class="lede">
+      تخفیفیان قیمت محصولات را در چند فروشگاه آنلاین دنبال می‌کند، تاریخچه می‌سازد و
+      تخفیف را با <strong>کمترین قیمت معتبر بازار</strong> می‌سنجد — نه با عدد خط‌خوردهٔ فروشنده.
+      یک <strong>دستیار هوش مصنوعی</strong> هم داخل خودش دارد که وضعیت را می‌خواند و مشکل را رفع می‌کند.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#install">⬇️ نصب و اجرا</a>
+      <a class="btn ghost" href="#ai">🤖 دستیار AI چه می‌کند؟</a>
+    </div>
+    <div class="badges">
+      <span>PySide6 / Qt 6</span><span>SQLite محلی</span><span>۴ منبع قیمت</span>
+      <span>۱۷۳ تست سبز</span><span>بدون سرور</span><span>RTL فارسی</span>
+    </div>
+    <div class="shot reveal">
+      <img src="screenshots/dashboard.png" alt="داشبورد تخفیفیان: کارت‌های وضعیت، منابع و تخفیف‌های تأییدشده" loading="lazy" />
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>۴</b><span>منبع قیمت با Adapter مستقل</span></div>
+      <div class="stat"><b>۱۷۳</b><span>تست خودکار</span></div>
+      <div class="stat"><b>۴</b><span>ابزار واقعی دستیار AI</span></div>
+      <div class="stat"><b>۰</b><span>سرور یا حساب لازم</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">هوش مصنوعی داخل برنامه</span>
+      <h2>دستیاری که فقط حرف نمی‌زند — کار می‌کند</h2>
+      <p>
+        «چرا پایش متوقف شده؟» را به فارسی بپرس. دستیار وضعیت زندهٔ همان لحظه را می‌خواند،
+        ابزار واقعی اجرا می‌کند و نتیجه را نشان می‌دهد — بدون گشتن در لاگ و بدون یک خط کد.
+      </p>
+    </div>
+
+    <div class="ai-wrap">
+      <div class="chat reveal">
+        <div class="chat-top"><span class="live"></span> دستیار هوشمند و رفع خطا — وضعیت زنده متصل است</div>
+        <div class="chat-body">
+          <div class="msg user">اسکن‌ها گیر کرده‌اند و هیچ تخفیفی ثبت نمی‌شود، درستش کن.</div>
+          <div class="msg bot">
+            وضعیت را خواندم: ۳ اسکن در حالت <span class="tool">running</span> مانده و منبع ایمالز کپچا می‌دهد.
+            <br />اقدام: بستن اسکن‌های جامانده <span class="tool">close_stuck_scans</span> و تست دوبارهٔ منابع
+            <span class="tool">test_sources</span>.
+            <br />نتیجه: ۳ اسکن بسته شد، ایمالز موقتاً خاموش شد، بقیهٔ منابع سالم‌اند.
+          </div>
+          <div class="msg user">خطاهای امروز را خلاصه کن.</div>
+          <div class="msg bot">
+            از لاگ‌ها <span class="tool">recent_logs</span>: ۲ خطای شبکه (timeout)، ۱ پاسخ نامعتبر از تکنولایف.
+            هیچ خطای پایگاه داده‌ای ثبت نشده. پیشنهاد: اسکن بعدی را دستی اجرا کن.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="grid" style="grid-template-columns:1fr">
+          <article class="card reveal">
+            <div class="ic">🧠</div>
+            <h3>Agent واقعی، نه چت‌بات</h3>
+            <p>هر پیام یک عکس فوری JSON از وضعیت زنده (منابع، اسکن‌ها، بلاک‌ها، خطاها) می‌گیرد و فقط با ۴ ابزار مجاز می‌تواند عمل کند: <code>system_status</code>، <code>recent_logs</code>، <code>close_stuck_scans</code>، <code>test_sources</code>.</p>
+          </article>
+          <article class="card reveal">
+            <div class="ic">🔌</div>
+            <h3>قفل به یک شرکت نیستی</h3>
+            <p>هر ارائه‌دهندهٔ سازگار با OpenAI: <code>Base URL</code> و نام مدل را خودت می‌گذاری (پیش‌فرض <code>gpt-4o-mini</code>). مدل محلی و سرور واسط هم کار می‌کند.</p>
+          </article>
+          <article class="card reveal">
+            <div class="ic">🛡️</div>
+            <h3>کلید، امن می‌ماند</h3>
+            <p>کلید فقط در <code>DPAPI</code> ویندوز ذخیره می‌شود، همیشه ماسک‌شده نمایش داده می‌شود و <code>sk-…</code> و <code>Bearer</code> از هر پیام خطا حذف می‌شوند.</p>
+          </article>
+          <article class="card reveal">
+            <div class="ic">🧯</div>
+            <h3>خطای AI، برنامه را نمی‌خواباند</h3>
+            <p>هر ابزار در <code>try/except</code> اجرا می‌شود، حداکثر ۶ دور ابزار در هر پرسش و ۳۰ پیام حافظه؛ حلقهٔ بی‌پایان و هزینهٔ سرسام‌آور ممکن نیست.</p>
+          </article>
+        </div>
+        <div class="chips">
+          <span>«منابع را تست کن»</span>
+          <span>«چرا امروز تخفیفی نیامد؟»</span>
+          <span>«منبع خراب را خاموش کن»</span>
+          <span>«خطاها را خلاصه کن»</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">قابلیت‌ها</span>
+      <h2>همه‌چیز محلی، شفاف و قابل‌ردیابی</h2>
+      <p>بدون سرور، بدون حساب کاربری، بدون آپلود دادهٔ تو روی هیچ سروری.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal"><div class="ic">🧾</div><h3>مرجع واقعی بازار</h3><p>تخفیف با کمترین قیمت معتبر بازار و میانهٔ تاریخی سنجیده می‌شود؛ عدد خط‌خوردهٔ فروشنده هرگز مبنا نیست.</p></article>
+      <article class="card reveal"><div class="ic">🔌</div><h3>Adapter برای هر فروشگاه</h3><p>هر منبع یک ماژول مستقل است؛ افزودن فروشگاه جدید بدون دست‌زدن به هستهٔ برنامه.</p></article>
+      <article class="card reveal"><div class="ic">📈</div><h3>تاریخچهٔ قیمت</h3><p>هر مشاهده در <code>price_snapshots</code> ثبت می‌شود و نمودار تاریخچه از همان ساخته می‌شود.</p></article>
+      <article class="card reveal"><div class="ic">🔔</div><h3>اعلان ویندوز و تلگرام</h3><p>Toast بومی ویندوز، سینی سیستم و ارسال به تلگرام — همه فقط برای تخفیف‌های تأییدشده.</p></article>
+      <article class="card reveal"><div class="ic">🧪</div><h3>تست زندهٔ منابع</h3><p>صفحهٔ «تست اتصال» هر منبع را با DNS و درخواست واقعی می‌سنجد و علت خطا را نشان می‌دهد.</p></article>
+      <article class="card reveal"><div class="ic">🧩</div><h3>فهرست سیاه فروشنده</h3><p>فروشندهٔ نامعتبر را نادیده بگیر تا قیمت‌های بی‌ربط، مرجع بازار را خراب نکنند.</p></article>
+      <article class="card reveal"><div class="ic">💾</div><h3>پشتیبان‌گیری محلی</h3><p>دیتابیس SQLite با WAL و بکاپ در پوشهٔ دادهٔ خودت؛ توکن‌ها با DPAPI رمز می‌شوند.</p></article>
+      <article class="card reveal"><div class="ic">🛑</div><h3>بدون دور زدن محدودیت</h3><p>کپچا یا بلاک فقط گزارش می‌شود؛ برنامه هیچ محدودیتی را دور نمی‌زند و منبع خراب را بی‌صدا مخفی نمی‌کند.</p></article>
+      <article class="card reveal"><div class="ic">🎛️</div><h3>۹ صفحهٔ کامل فارسی</h3><p>داشبورد، تخفیف‌ها، نیازمند بررسی، محصولات، اعلان‌ها، تست اتصال، لاگ‌ها، دستیار و تنظیمات.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">نحوهٔ کار</span>
+      <h2>چطور «تخفیف واقعی» را تشخیص می‌دهد؟</h2>
+      <p>چهار گام، همه روی همین کامپیوتر.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><b class="n">۱</b><h3>کشف و جمع‌آوری</h3><p>هر Adapter محصولات و قیمت‌ها را از منبع خودش می‌خواند و در SQLite ذخیره می‌کند.</p></div>
+      <div class="step reveal"><b class="n">۲</b><h3>تطبیق دقیق</h3><p>محصولات یکسان بین فروشگاه‌ها با کلید تطبیق دقیق به هم وصل می‌شوند تا مقایسه معتبر باشد.</p></div>
+      <div class="step reveal"><b class="n">۳</b><h3>مرجع بازار</h3><p>کمترین قیمت معتبر و میانهٔ تاریخی محاسبه می‌شود؛ شواهد ناکافی یعنی «نیازمند بررسی».</p></div>
+      <div class="step reveal"><b class="n">۴</b><h3>اعلان یا بازبینی</h3><p>تخفیف بالای آستانهٔ تأیید اعلان می‌شود؛ بقیه در صف «نیازمند بررسی» می‌مانند.</p></div>
+    </div>
+
+    <div class="compare">
+      <div class="box bad reveal">
+        <h3>🚫 تخفیف صوری</h3>
+        <ul>
+          <li>قیمت قبلی بالا برده شده و بعد «تخفیف» خورده</li>
+          <li>مقایسه با گران‌ترین فروشندهٔ بازار</li>
+          <li>قیمت خط‌خورده‌ای که هیچ‌وقت واقعی نبوده</li>
+        </ul>
+      </div>
+      <div class="box good reveal">
+        <h3>✅ تخفیف واقعی</h3>
+        <ul>
+          <li>قیمت فعلی، کمترین قیمت معتبر بازار است</li>
+          <li>پایین‌تر از میانهٔ تاریخی همان محصول</li>
+          <li>شواهد کافی از چند مشاهدهٔ ثبت‌شده</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">تصاویر</span>
+      <h2>یک نگاه به برنامه</h2>
+      <p>تصاویر از اجرای واقعی برنامه‌اند؛ داده‌های داخل تصاویر نمونه و ساختگی‌اند.</p>
+    </div>
+    <div class="shots">
+      <figure class="reveal"><img src="screenshots/deals.png" alt="فهرست تخفیف‌های تأییدشده" loading="lazy" /><figcaption>تخفیف‌های تأییدشده با مرجع بازار و دلیل تأیید</figcaption></figure>
+      <figure class="reveal"><img src="screenshots/settings.png" alt="تنظیمات منابع و آستانه‌ها" loading="lazy" /><figcaption>تنظیمات منابع، آستانهٔ تأیید و بازهٔ اسکن</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">نصب</span>
+      <h2>سه دستور تا اولین اسکن</h2>
+      <p>ویندوز ۱۰/۱۱، پایتون ۳.۱۱+؛ بدون Docker، WSL یا سرور.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <pre class="code"><span class="c"># ۱) نصب وابستگی‌ها</span>
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+
+<span class="c"># ۲) اجرا (دیتابیس و تنظیمات خودکار ساخته می‌شوند)</span>
+python -m app.main
+
+<span class="c"># ۳) اختیاری: مرورگر مورد نیاز منبع ایمالز</span>
+python -m playwright install chromium</pre>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:16px">
+      برای فعال‌کردن دستیار AI: <strong>تنظیمات → دستیار هوشمند</strong> → وارد کردن
+      <code>Base URL</code>، نام مدل و کلید. کلید در <code>DPAPI</code> رمز می‌شود و در فایل یا دیتابیس نوشته نمی‌شود.
+    </p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">پرسش‌ها</span>
+      <h2>چیزهایی که بیشتر پرسیده می‌شود</h2>
+    </div>
+    <div style="max-width:860px;margin-inline:auto">
+      <details><summary>هوش مصنوعی حتماً باید کلید OpenAI داشته باشد؟</summary>
+        <p>نه. هر سرویسی که <code>chat/completions</code> و <code>tools</code> استاندارد را پیاده کند کار می‌کند؛ مدل محلی یا سرور واسط هم قابل تنظیم است. بدون کلید هم برنامه کامل اجرا می‌شود، فقط صفحهٔ دستیار غیرفعال می‌ماند.</p></details>
+      <details><summary>چرا هیچ تخفیفی نشان داده نمی‌شود؟</summary>
+        <p>سه دلیل رایج: اولین اسکن تمام نشده، شواهد بازار برای آن محصول کافی نیست (پس «تأییدشده» نمی‌شود)، یا آستانهٔ تخفیف از بازهٔ واقعی بازار بالاتر است. وضعیت دقیق در «تست اتصال» و «لاگ‌ها» دیده می‌شود.</p></details>
+      <details><summary>آیا داده‌های من جایی آپلود می‌شود؟</summary>
+        <p>نه. دیتابیس، تاریخچه و تنظیمات در <code>%LOCALAPPDATA%\Takhfifan</code> می‌مانند. تنها ارتباط بیرونی، درخواست قیمت از منابع و — اگر خودت روشن کنی — اعلان تلگرام و درخواست به مدل AI است.</p></details>
+      <details><summary>اگر یک فروشگاه ساختار سایتش را عوض کند چه می‌شود؟</summary>
+        <p>همان منبع خطای مشخص می‌دهد و بقیهٔ برنامه سالم می‌ماند؛ اصلاح فقط در فایل همان Adapter انجام می‌شود.</p></details>
+      <details><summary>روی لینوکس یا مک هم اجرا می‌شود؟</summary>
+        <p>هدف اصلی ویندوز است (اعلان Toast و رمز DPAPI ویندوزی). بخش‌های اصلی پایتون/Qt قابل اجرا هستند، اما این مسیر به‌صورت رسمی پشتیبانی و تست نشده است.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="flinks">
+      <a href="https://github.com/alinaziri1381/takhfifan">مخزن GitHub</a>
+      <a href="https://github.com/alinaziri1381/takhfifan/blob/main/docs/INSTALL.md">راهنمای نصب</a>
+      <a href="https://github.com/alinaziri1381/takhfifan/blob/main/docs/API_SETUP.md">تنظیم APIها</a>
+      <a href="https://github.com/alinaziri1381/takhfifan/blob/main/docs/ARCHITECTURE.md">معماری</a>
+      <a href="https://github.com/alinaziri1381/takhfifan/blob/main/LICENSE">مجوز MIT</a>
+    </div>
+    <p style="margin:0">MIT © علی نظیری · ساخته‌شده برای ویندوز ۱۰/۱۱ · ساخته شده با عشق برای جامعه فارسی زبانان ♥</p>
+    <p class="seo">
+      کلیدواژه‌ها: ردیاب قیمت، ردیاب قیمت دیجی‌کالا، مقایسه قیمت، تخفیف واقعی، تخفیف صوری، تاریخچه قیمت،
+      پایش قیمت، هشدار کاهش قیمت، تخفیفیان، Takhfifan، هوش مصنوعی، دستیار هوشمند، AI agent، ایجنت فارسی،
+      OpenAI، ChatGPT، LLM، رفع خطای خودکار، علی نظیری، Ali Naziri، price tracker, price comparison,
+      real discount finder, price history, deal finder, python, PySide6, sqlite, desktop app.
+    </p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>

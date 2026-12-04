@@ -17,6 +17,7 @@
 
 <br/>
 
+**[🌐 صفحهٔ معرفی](https://alinaziri1381.github.io/takhfifan/)** ·
 **[🎛️ راهنمای گرافیکی](docs/USER_GUIDE_FA.md)** ·
 **[📦 نصب و راه‌اندازی](docs/INSTALL.md)** ·
 **[🧠 معماری](docs/ARCHITECTURE.md)** ·
