@@ -12,6 +12,7 @@
 [![ویندوز](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d6?style=for-the-badge&logo=windows&logoColor=white)](#)
 [![پایتون](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](#)
 [![تست](https://img.shields.io/badge/tests-173%20passing-00b894?style=for-the-badge)](#)
+[![هوش مصنوعی](https://img.shields.io/badge/AI-%D8%AF%D8%B3%D8%AA%DB%8C%D8%A7%D8%B1%20%D8%AF%D8%B1%D9%88%D9%86%E2%80%8C%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87-ff6b6b?style=for-the-badge&logo=openai&logoColor=white)](#)
 [![مجوز](https://img.shields.io/badge/license-MIT-fdcb6e?style=for-the-badge)](LICENSE)
 
 <br/>
@@ -47,6 +48,41 @@ python -m playwright install chromium
 > **[تنظیم APIها](docs/API_SETUP.md)**.
 
 ---
+
+---
+
+## 🤖 هوش مصنوعی داخل برنامه — نه یک چت‌بات تشریفاتی
+
+> «چرا پایش متوقف شده؟» را به فارسی می‌پرسی؛ دستیار وضعیت زندهٔ همان لحظه را
+> می‌خواند، ابزار اجرا می‌کند و همان‌جا درستش می‌کند — بدون گشتن در لاگ‌ها و
+> بدون یک خط کد.
+
+دستیار تخفیفیان یک **Agent واقعی با tool-calling** است، نه یک جعبهٔ متن. هر پیام
+یک عکس فوری JSON از وضعیت زندهٔ برنامه (منابع، اسکن‌ها، بلاک‌ها، خطاهای اخیر)
+دریافت می‌کند و فقط از طریق **۴ ابزار مجاز** می‌تواند دست به کار شود:
+
+| بگو… | دستیار چه می‌کند |
+|---|---|
+| «اسکن‌ها گیر کرده، درستش کن» | `close_stuck_scans` — اسکن‌های جامانده در `running` را می‌بندد |
+| «چرا امروز تخفیفی ثبت نشد؟» | `system_status` + `recent_logs` — علت واقعی را از وضعیت و لاگ بیرون می‌کشد |
+| «منابع را تست کن، هر کدام کپچا داد خاموشش کن» | `test_sources` — تست DNS و اتصال زنده و خاموش‌کردن منبعِ بلاک‌شده |
+| «خطاهای امروز را خلاصه کن» | `recent_logs(level=error)` — لاگ‌های پاک‌شده از توکن و کلید |
+
+**چرا این AI واقعاً کار می‌کند (و ادای AI نیست):**
+
+- 🔌 **قفل به یک شرکت نیستی** — هر ارائه‌دهندهٔ سازگار با OpenAI: فقط `Base URL` و نام مدل را می‌گذاری (`gpt-4o-mini` پیش‌فرض).
+- 🧠 **حافظه + وضعیت زنده** — تا ۳۰ پیام تاریخچه و حداکثر ۶ دور ابزار در هر پرسش؛ حلقهٔ بی‌پایان و هزینهٔ سرسام‌آور ممکن نیست.
+- 🛡️ **راز لو نمی‌رود** — کلید فقط در `DPAPI` ویندوز، نمایش همیشه ماسک‌شده، و `sk-…`/`Bearer` از هر پیام خطا حذف می‌شود.
+- ✅ **بدون ادعای دروغ** — پرامپت سیستم صریح است: «تا نتیجهٔ ابزار را ندیدی نگو انجام شد».
+- 🧯 **خطا کشنده نیست** — هر ابزار در `try/except`؛ خطای هوش مصنوعی هرگز چت یا پایش قیمت را نمی‌خواباند.
+
+```powershell
+# فعال‌سازی: تنظیمات → دستیار هوشمند → Base URL + مدل + کلید
+python -m app.main
+```
+
+> کلید API را در کد یا فایل `.env` نگذار؛ از خود پنجرهٔ تنظیمات وارد کن تا در
+> `DPAPI` رمز شود. راهنمای کامل: **[docs/API_SETUP.md](docs/API_SETUP.md)**
 
 ## 🧭 از کجا شروع کنم؟
 
@@ -132,6 +168,15 @@ python -m app.main --minimized  # شروع در سینی سیستم
 </details>
 
 <details>
+<summary><b>هوش مصنوعی حتماً باید کلید OpenAI داشته باشد؟</b></summary>
+
+نه. پیش‌فرض `https://api.openai.com/v1` و `gpt-4o-mini` است، اما هر سرویسی که
+پروتکل `chat/completions` و `tools` استاندارد را پیاده کند کار می‌کند (مدل‌های
+محلی، سرورهای واسط یا ارائه‌دهندهٔ دیگر). بدون کلید هم برنامه کامل کار می‌کند؛
+فقط صفحهٔ دستیار غیرفعال می‌ماند.
+</details>
+
+<details>
 <summary><b>آیا امن است؟</b></summary>
 
 بله. توکن تلگرام و کلید API با `DPAPI` ویندوز رمز می‌شوند و در پایگاه داده
@@ -184,5 +229,6 @@ python -m app.main --minimized  # شروع در سینی سیستم
 
 ردیاب قیمت، ردیاب قیمت دیجی‌کالا، مقایسه قیمت، تخفیف واقعی، تخفیف صوری، تاریخچه قیمت،
 پایش قیمت، هشدار کاهش قیمت، ربات تخفیف، تخفیفیان، علی نظیری، Ali Naziri، Takhfifan،
-price tracker, price comparison, real discount finder, price history, deal finder,
+هوش مصنوعی، دستیار هوشمند، AI agent، ایجنت فارسی، OpenAI، ChatGPT، LLM، رفع خطای خودکار،
+price tracker, price comparison, real discount finder, price history, deal finder, ai assistant,
 python, PySide6, sqlite, desktop app.
