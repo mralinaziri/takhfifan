@@ -69,6 +69,15 @@ python -m playwright install chromium
 | «منابع را تست کن، هر کدام کپچا داد خاموشش کن» | `test_sources` — تست DNS و اتصال زنده و خاموش‌کردن منبعِ بلاک‌شده |
 | «خطاهای امروز را خلاصه کن» | `recent_logs(level=error)` — لاگ‌های پاک‌شده از توکن و کلید |
 
+<div align="center">
+
+![صفحهٔ دستیار هوشمند در تخفیفیان](docs/screenshots/assistant.png)
+
+<sub>صفحهٔ واقعی «دستیار هوشمند و رفع خطا» — گفتگو، ابزارهای اجراشده و پنل وضعیت زنده.
+گفتگو، خطاها و اعداد داخل تصویر <b>نمونه</b>اند.</sub>
+
+</div>
+
 **چرا این AI واقعاً کار می‌کند (و ادای AI نیست):**
 
 - 🔌 **قفل به یک شرکت نیستی** — هر ارائه‌دهندهٔ سازگار با OpenAI: فقط `Base URL` و نام مدل را می‌گذاری (`gpt-4o-mini` پیش‌فرض).
@@ -144,6 +153,8 @@ python -m app.main --minimized  # شروع در سینی سیستم
 <div align="center">
 
 ![داشبورد](docs/screenshots/dashboard.png)
+
+![دستیار هوشمند و وضعیت زنده](docs/screenshots/assistant.png)
 
 ![فهرست تخفیف‌های تأییدشده](docs/screenshots/deals.png)
 

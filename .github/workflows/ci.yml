@@ -1,0 +1,45 @@
+name: CI
+
+# Windows-only project: PySide6, winotify and the DPAPI secret store are all
+# part of the runtime, so the checks run on the same platform users run on.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: pytest + compileall (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    env:
+      PYTHONIOENCODING: utf-8
+      # The test suite never opens a window, but keep Qt headless-safe anyway.
+      QT_QPA_PLATFORM: offscreen
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Compile all sources
+        run: python -m compileall -q app tests
+
+      - name: Run tests
+        run: python -m pytest -q
