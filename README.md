@@ -1,232 +1,188 @@
-# تخفیفیان — Takhfifan
+# 🛒 Takhfifan
 
-**Open-source price tracker, price comparison and real-discount finder.**
+<div align="center">
 
-یک ردیاب قیمت متن‌باز برای فروشگاه‌های آنلاین: قیمت محصولات را دنبال می‌کند،
-قیمت چند منبع را با هم مقایسه می‌کند و **تخفیف واقعی را از تخفیف صوری جدا** می‌کند.
+### ردیاب قیمت، مقایسهٔ فروشگاه‌ها و شکارچی تخفیف واقعی
 
-> ⚠️ این پروژه به هیچ فروشگاه، برند یا شرکت خاصی وابسته نیست. منابع قیمت،
-> **ماژول‌های مستقل** (Adapter) هستند و افزودن منبع جدید نیازی به تغییر هسته ندارد.
+**قیمت محصولات را در چند فروشگاه دنبال کن، تاریخچه بساز و بفهم تخفیف واقعی است یا صوری.**
+
+<br/>
+
+[![نسخه](https://img.shields.io/badge/version-0.1.0-6c5ce7?style=for-the-badge)](https://github.com/alinaziri1381/takhfifan/releases)
+[![ویندوز](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d6?style=for-the-badge&logo=windows&logoColor=white)](#)
+[![پایتون](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](#)
+[![تست](https://img.shields.io/badge/tests-173%20passing-00b894?style=for-the-badge)](#)
+[![مجوز](https://img.shields.io/badge/license-MIT-fdcb6e?style=for-the-badge)](LICENSE)
+
+<br/>
+
+**[🎛️ راهنمای گرافیکی](docs/USER_GUIDE_FA.md)** ·
+**[📦 نصب و راه‌اندازی](docs/INSTALL.md)** ·
+**[🧠 معماری](docs/ARCHITECTURE.md)** ·
+**[🔌 افزودن فروشگاه](docs/ADAPTERS.md)**
+
+</div>
 
 ---
 
-## فهرست / Table of contents
+## 🚀 سه قدم تا اولین اسکن
 
-- [معرفی فارسی](#معرفی-فارسی)
-- [English](#english)
-- [نصب و اجرا](#نصب-و-اجرا)
-- [تنظیمات و APIها](#تنظیمات-و-apiها)
-- [افزودن فروشگاه جدید](#افزودن-فروشگاه-جدید)
-- [مشارکت](#مشارکت)
-- [امنیت و حریم خصوصی](#امنیت-و-حریم-خصوصی)
-- [مجوز](#مجوز)
+فقط سه خط؛ هیچ سرور، Docker یا حساب کاربری لازم نیست.
+
+```powershell
+# ۱) نصب وابستگی‌ها
+python -m venv .venv; .venv\Scripts\activate; pip install -r requirements.txt
+
+# ۲) اجرای برنامه (دیتابیس و تنظیمات خودکار ساخته می‌شوند)
+python -m app.main
+
+# ۳) اختیاری: مرورگر مورد نیاز منبع ایمالز
+python -m playwright install chromium
+
+# ۴) بررسی سلامت منابع از داخل برنامه: «تست اتصال» → «تست همه منابع»
+```
+
+> هنوز توکن تلگرام یا کلید هوش مصنوعی نداری؟ فرقی نمی‌کند — برنامه کامل اجرا می‌شود؛
+> اعلان ویندوز کار می‌کند و دستیار فقط غیرفعال می‌ماند. برای اتصال واقعی:
+> **[تنظیم APIها](docs/API_SETUP.md)**.
 
 ---
 
-## معرفی فارسی
+## 🧭 از کجا شروع کنم؟
 
-### هدف پروژه
+| اگر می‌خواهی… | اینجا را ببین |
+|---|---|
+| 🎛️ با **پنجرهٔ گرافیکی** کار کنی و همه‌چیز را با دکمه ببینی | **[راهنمای کاربر](docs/USER_GUIDE_FA.md)** |
+| 📦 روی سیستم تازه **نصب و اجرا** کنی | **[راهنمای نصب](docs/INSTALL.md)** |
+| 🔑 **تلگرام یا دستیار هوشمند** را وصل کنی | **[تنظیم APIها](docs/API_SETUP.md)** |
+| 🏗️ **معماری، پایگاه داده و قاعدهٔ تخفیف** را بخوانی | **[ARCHITECTURE](docs/ARCHITECTURE.md)** |
+| 🔌 یک **فروشگاه جدید** اضافه کنی | **[راهنمای Adapter](docs/ADAPTERS.md)** |
+| 🤝 در توسعه **مشارکت** کنی | **[CONTRIBUTING](CONTRIBUTING.md)** |
 
-فروشگاه‌ها اغلب قیمت «قبل از تخفیف» را چنان بزرگ نشان می‌دهند که هر عددی تخفیف
-به نظر برسد. تخفیفیان مرجع تخفیف را از **قیمت واقعی بازار** می‌سازد، نه از عددی که
-فروشنده اعلام می‌کند: قیمت‌های جمع‌آوری‌شده از منابع مختلف، فیلتر می‌شوند و
-«کمترین قیمت معتبر بازار» مبنای محاسبه قرار می‌گیرد.
+**تازه‌کار هستی؟** مسیر پیشنهادی: `نصب` → `اجرا` → `تست اتصال` → `تنظیم اعلان` → بعد منابع دلخواهت را روشن کن.
 
-### قابلیت‌ها
+---
 
-- **ردیابی قیمت محصولات** با اسکن دوره‌ای منابع و ثبت تاریخچه در SQLite.
-- **مقایسه قیمت بین منابع**: قیمت هر منبع در کنار قیمت مرجع نمایش داده می‌شود.
-- **تشخیص تخفیف واقعی و صوری**: آستانه تأییدشده/نیازمند بررسی، بر پایه کمترین
-  قیمت معتبر بازار و میانه تاریخی قیمت‌ها.
-- **تاریخچه قیمت** با نمودار و محاسبه میانه تاریخی.
-- **شناسایی تغییرات قیمت** و اعلان فقط برای تغییر معنادار (نه تکرار).
-- **بررسی موجودی** بر اساس وضعیت اعلام‌شده هر منبع.
-- **رتبه‌بندی فرصت‌های خرید** (تأییدشده / نیازمند بررسی) با دلایل فارسی.
-- **سیستم هشدار**: اعلان ویندوز (Toast) و تلگرام، با ضدفقیقه‌سازی (dedupe).
-- **داشبورد مدیریت محصولات**: آمار، فهرست محصولات، جزئیات، خاموش/روشن کردن
-  پایش هر محصول، فهرست سیاه فروشندگان.
-- **مدیریت منابع اطلاعاتی**: فعال/غیرفعال کردن هر منبع و تست اتصال زنده.
-- **دستیار هوشمند عیب‌یابی** (اختیاری): چت با یک سرویس سازگار با OpenAI برای
-  خواندن وضعیت، لاگ‌ها، بستن اسکن‌های گیرکرده و تست منابع.
+## ⚡️ در ۳۰ ثانیه چه‌کار می‌کند؟
 
-### تصاویر برنامه
+```mermaid
+flowchart LR
+    A["🛍️ منابع قیمت<br/>Adapter ها"] --> B["⚙️ Pipeline<br/>کشف و تطبیق"]
+    B --> C[("🗄️ SQLite محلی<br/>تاریخچه و شواهد")]
+    C --> D["🧮 مرجع قیمت بازار"]
+    D --> E{"تخفیف واقعی؟"}
+    E -->|"بله"| F["🔔 اعلان<br/>ویندوز / تلگرام"]
+    E -->|"شواهد کافی نیست"| G["👀 نیازمند بررسی"]
+```
 
-> تصاویر از اجرای واقعی برنامه گرفته شده‌اند. برای نمایش قابلیت‌ها، داده‌های
-> داخل تصاویر **نمونه** و ساختگی‌اند.
+- هر منبع یک **Adapter مستقل** است؛ افزودن فروشگاه جدید به معنی دست‌زدن به هسته نیست.
+- قیمت هر مشاهده در `price_snapshots` ثبت می‌شود و نمودار تاریخچه از همان ساخته می‌شود.
+- مرجع تخفیف، **کمترین قیمت معتبر بازار** و میانهٔ تاریخی است؛ عدد خط‌خوردهٔ فروشنده هیچ‌وقت مبنا نیست.
+- همه‌چیز روی **همین کامپیوتر** می‌ماند؛ هیچ داده‌ای به سرور شخص ثالث نمی‌رود.
 
-![داشبورد تخفیفیان](docs/screenshots/dashboard.png)
+---
+
+## ✨ چهار قولی که به آن پایبندیم
+
+| | قول | یعنی چه |
+|---|---|---|
+| 🔒 | **همه‌چیز محلی** | دیتابیس، تاریخچه و توکن‌ها روی همین سیستم می‌مانند؛ توکن‌ها با `DPAPI` رمز می‌شوند. |
+| 🧾 | **مرجع واقعی، نه ادعای فروشنده** | تخفیف با کمترین قیمت معتبر بازار و میانهٔ تاریخی سنجیده می‌شود. |
+| 🧩 | **ماژولار و قابل توسعه** | هر فروشگاه یک Adapter؛ افزودن منبع جدید بدون بازنویسی هسته. |
+| 🛑 | **بدون دور زدن محدودیت** | کپچا یا بلاک فقط **گزارش** می‌شود؛ برنامه هیچ محدودیتی را دور نمی‌زند. |
+
+---
+
+## 🎛️ یک نگاه به پنجرهٔ گرافیکی
+
+```powershell
+python -m app.main            # اجرای معمولی
+python -m app.main --minimized  # شروع در سینی سیستم
+```
+
+منوی راست، محتوا در چپ، اعداد و متن فارسی و به‌روزرسانی خودکار:
+
+`داشبورد` · `تخفیف‌های تأییدشده` · `نیازمند بررسی` · `محصولات` · `اعلان‌ها` · `تست اتصال` · `لاگ‌ها` · `دستیار هوشمند` · `تنظیمات`
+
+<div align="center">
+
+![داشبورد](docs/screenshots/dashboard.png)
 
 ![فهرست تخفیف‌های تأییدشده](docs/screenshots/deals.png)
 
 ![تنظیمات منابع و آستانه‌ها](docs/screenshots/settings.png)
 
-### معماری
+<sub>تصاویر از اجرای واقعی برنامه‌اند؛ داده‌های داخل تصاویر <b>نمونه</b> و ساختگی‌اند.</sub>
 
-```
-منابع قیمت (Adapter)  →  Pipeline  →  تشخیص تخفیف  →  اعلان
-   digikala / technolife / torob / emalls            ویندوز / تلگرام
-            ↓                 ↓
-         raw offers      SQLite (products, offers,
-                         price_snapshots, deals, ...)
-                              ↓
-                         رابط کاربری Qt
-```
+</div>
 
-جزئیات کامل: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+همهٔ دکمه‌ها روی موتور واقعی اثر می‌گذارند: اسکن دستی، خاموش‌کردن پایش یک محصول،
+فهرست سیاه فروشندگان، پشتیبان‌گیری و تست زندهٔ هر منبع.
 
-### تکنولوژی‌ها
+---
+
+## 🛟 سه پرسش پرتکرار
+
+<details>
+<summary><b>چرا هیچ تخفیفی نشان داده نمی‌شود؟</b></summary>
+
+سه دلیل رایج: هنوز اولین اسکن تمام نشده، شواهد بازار برای آن محصول کافی نیست
+(پس «تأییدشده» نمی‌شود)، یا آستانهٔ تخفیف بالاتر از بازهٔ واقعی بازار است.
+در «تست اتصال» و «لاگ‌ها» وضعیت دقیق هر منبع دیده می‌شود.
+</details>
+
+<details>
+<summary><b>آیا امن است؟</b></summary>
+
+بله. توکن تلگرام و کلید API با `DPAPI` ویندوز رمز می‌شوند و در پایگاه داده
+نوشته نمی‌شوند؛ لاگ‌ها پیش از ثبت، توکن‌مانندها را حذف می‌کنند و هیچ داده‌ای
+به سرور شخص ثالث نمی‌رود. جزئیات: [SECURITY.md](SECURITY.md).
+</details>
+
+<details>
+<summary><b>اگر یک فروشگاه ساختار سایتش را عوض کند چه می‌شود؟</b></summary>
+
+همان منبع خطای «ساختار پاسخ تغییر کرده» می‌دهد و بقیهٔ برنامه سالم می‌ماند.
+اصلاح فقط در فایل همان Adapter انجام می‌شود: [docs/ADAPTERS.md](docs/ADAPTERS.md).
+</details>
+
+---
+
+## 🧱 تکنولوژی‌ها
 
 | لایه | فناوری |
 |---|---|
 | رابط کاربری | PySide6 (Qt 6)، RTL فارسی، فونت Vazirmatn |
 | ذخیره‌سازی | SQLite (WAL)، بدون سرور |
-| دریافت داده | `curl_cffi`، `beautifulsoup4`، `lxml`، `playwright` (برای منابع JS-محور) |
-| اعلان | `winotify` / Qt tray / Telegram Bot API |
+| دریافت داده | `curl_cffi`، `beautifulsoup4`، `lxml`، `playwright` |
+| اعلان | `winotify` / Qt Tray / Telegram Bot API |
 | بسته‌بندی | PyInstaller + NSIS |
-| تست | pytest |
+| تست | pytest (۱۷۳ تست) |
 
 ---
 
-## English
+<div align="center">
 
-**Takhfifan** is a desktop price tracker that watches products across several
-online stores, keeps a local price history, and decides whether a "discount" is
-real. The reference price is the cheapest verified market price (and the
-historical market median), **never** the crossed-out number printed by the shop.
+**[📦 نصب و راه‌اندازی](docs/INSTALL.md)** ·
+**[🔑 تنظیم APIها](docs/API_SETUP.md)** ·
+**[🛠️ مشارکت](CONTRIBUTING.md)** ·
+**[📦 انتشارها](https://github.com/alinaziri1381/takhfifan/releases)**
 
-### Features
+<sub>MIT © علی نظیری · ساخته‌شده برای ویندوز ۱۰/۱۱ · <a href="LICENSE">مجوز</a></sub>
 
-- Periodic price scraping with per-product price history (SQLite).
-- Cross-store price comparison with a per-source price breakdown.
-- Real vs. fake discount detection (`confirmed` / `potential` / `none`).
-- Price-change and availability tracking with duplicate-suppressed alerts.
-- Ranked buying opportunities with human-readable (Persian) reasons.
-- Notifications: Windows toasts and Telegram.
-- Dashboard: products, detail view with price chart, per-product monitoring
-  switch, seller blocklist, source self-test, logs, backups.
-- Pluggable store adapters: adding a store does not touch the core.
-- Optional AI diagnostics assistant (any OpenAI-compatible endpoint).
-
-### What this project is **not**
-
-- Not a web service: it is a local desktop application with no accounts.
-- Not affiliated with, endorsed by, or specific to any store.
-- No scraping bypass: a captcha/block is reported, never circumvented.
-
-### Requirements
-
-- Python **3.11+** (3.12 recommended)
-- Windows 10/11 for the complete experience (tray, toasts, DPAPI secret storage).
-  Linux/macOS run the same app with degraded tray/notification support.
-- Internet access to the configured sources. Iranian price sources may require
-  a connection that can reach them.
+</div>
 
 ---
 
-## نصب و اجرا
-
-```bash
-git clone https://github.com/<your-user>/takhfifan.git
-cd takhfifan
-
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# Linux / macOS
-source .venv/bin/activate
-
-pip install -r requirements.txt
-python -m playwright install chromium   # only needed by the Emalls adapter
-
-python -m app.main
-```
-
-گزینه‌های خط فرمان:
-
-| گزینه | کار |
-|---|---|
-| `--minimized` | شروع در سینی سیستم |
-| `--autostart` | حالت اجرای خودکار ویندوز |
-| `--debug` | لاگ کامل |
-
-داده‌ها (پایگاه داده، لاگ‌ها، پشتیبان‌ها، رازها) به‌صورت پیش‌فرض در
-`%LOCALAPPDATA%\Takhfifan` (ویندوز)، `~/Library/Application Support/Takhfifan`
-(مک) و `~/.local/share/Takhfifan` (لینوکس) ذخیره می‌شوند. با
-`TAKHFIFAN_DATA_DIR` می‌توان مسیر را عوض کرد.
-
-اجرای تست‌ها:
-
-```bash
-python -m pytest -q
-```
-
-راهنمای کامل نصب: [docs/INSTALL.md](docs/INSTALL.md) ·
-راهنمای کاربر: [docs/USER_GUIDE_FA.md](docs/USER_GUIDE_FA.md)
+<div align="center">
+<sub>ساخته شده با عشق برای جامعه فارسی زبانان ♥</sub>
+</div>
 
 ---
 
-## تنظیمات و APIها
+## 🔍 کلیدواژه‌ها (Search / SEO)
 
-هیچ کلید یا رمزی در سورس‌کد نوشته نشده است. دو راه برای پیکربندی وجود دارد:
-
-1. **از داخل برنامه** → صفحه «تنظیمات». توکن‌ها با DPAPI ویندوز رمزنگاری
-   می‌شوند و در پایگاه داده ذخیره نمی‌شوند.
-2. **با متغیرهای محیطی** برای اجرای خودکار/سرور: فایل `.env.example` را به
-   `.env` کپی کنید. `.env` در `.gitignore` است.
-
-| متغیر | توضیح |
-|---|---|
-| `TELEGRAM_BOT_TOKEN` | توکن ربات تلگرام (از `@BotFather`) |
-| `TELEGRAM_CHAT_ID` | شناسه گفتگو/کانال مقصد |
-| `AI_BASE_URL` / `AI_MODEL` / `AI_API_KEY` | دستیار هوشمند (سازگار با OpenAI) |
-| `SCAN_INTERVAL_MINUTES` | فاصله اسکن کامل |
-| `CONFIRMED_DISCOUNT_PERCENT` / `POTENTIAL_DISCOUNT_PERCENT` | آستانه‌های تخفیف |
-| `ENABLED_SOURCES` | فهرست منابع فعال با کاما |
-| `TAKHFIFAN_DATA_DIR` | مسیر داده‌ها |
-| `LOG_LEVEL` | سطح لاگ |
-
-اگر تنظیم ضروری‌ای وجود نداشته باشد، `app.env.require()` پیام خطای صریح
-می‌دهد؛ برنامه بدون هیچ متغیر محیطی هم کامل اجرا می‌شود.
-
-راهنمای گام‌به‌گام دریافت کلیدها: [docs/API_SETUP.md](docs/API_SETUP.md)
-
----
-
-## افزودن فروشگاه جدید
-
-هر منبع یک کلاس مستقل در `app/sources/` است که از `BaseAdapter` ارث می‌برد و
-فقط باید `name`، `health_check()` و متدهای کشف/تأیید خودش را پیاده کند.
-سپس در `app/core/pipeline.py` به دیکشنری `adapters` اضافه می‌شود و در
-`app/config.py` یک سوئیچ `source_<name>` می‌گیرد.
-
-راهنمای کامل با نمونه کد: [docs/ADAPTERS.md](docs/ADAPTERS.md)
-
----
-
-## مشارکت
-
-- [CONTRIBUTING.md](CONTRIBUTING.md) — قواعد کد، تست و Pull Request
-- [SECURITY.md](SECURITY.md) — گزارش آسیب‌پذیری
-- [CHANGELOG.md](CHANGELOG.md) — تغییرات نسخه‌ها
-
-باگ و پیشنهاد: Issues. لطفاً در Issue هیچ توکن یا داده شخصی قرار ندهید.
-
----
-
-## امنیت و حریم خصوصی
-
-- همه داده‌ها محلی است؛ هیچ سروری در کار نیست.
-- توکن‌ها با DPAPI (ویندوز) رمز می‌شوند؛ روی سایر سیستم‌ها با فایل `0o600`.
-- لاگ‌ها پیش از نوشتن پاک‌سازی می‌شوند (توکن/رمز حذف می‌شود).
-- برنامه هیچ محدودیتی را دور نمی‌زند: کپچا یا بلاک به‌عنوان خطا گزارش می‌شود.
-
-جزئیات: [SECURITY.md](SECURITY.md)
-
----
-
-## مجوز
-
-این پروژه تحت مجوز **MIT** منتشر شده است. متن کامل: [LICENSE](LICENSE)
-
-استفاده، تغییر و توزیع آزاد است؛ فقط متن مجوز و اعلام حق نشر باید حفظ شود.
-توضیح انتخاب مجوز: [docs/LICENSE_CHOICE.md](docs/LICENSE_CHOICE.md)
+ردیاب قیمت، ردیاب قیمت دیجی‌کالا، مقایسه قیمت، تخفیف واقعی، تخفیف صوری، تاریخچه قیمت،
+پایش قیمت، هشدار کاهش قیمت، ربات تخفیف، تخفیفیان، علی نظیری، Ali Naziri، Takhfifan،
+price tracker, price comparison, real discount finder, price history, deal finder,
+python, PySide6, sqlite, desktop app.
